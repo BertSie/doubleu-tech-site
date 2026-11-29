@@ -1006,6 +1006,8 @@ html:lang(zh) .read-more-btn, html:lang(ja) .read-more-btn, html:lang(ko) .read-
 /* 中日文避頭尾 (句號、逗號不放在行首)；韓文以詞為單位換行 */
 html:lang(zh) body, html:lang(ja) body { line-break: strict; }
 html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+/* 日文標題依詞語換行，避免「御社」被拆成「御／社」(支援的瀏覽器：Chrome、Edge) */
+html:lang(ja) :is(h1, h2, h3, h4, strong, .btn, .sub-title) { word-break: auto-phrase; }
 /* 中日韓字形視覺上較大，大標題略為縮小 */
 html:lang(zh) .hero h1, html:lang(ja) .hero h1, html:lang(ko) .hero h1 { font-size: 46px; }
 html:lang(zh) .main-title, html:lang(ja) .main-title, html:lang(ko) .main-title { font-size: 34px; }
