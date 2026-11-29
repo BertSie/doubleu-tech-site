@@ -955,10 +955,11 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
 .lang-switch summary::-webkit-details-marker { display: none; }
 .lang-switch summary svg { width: 18px; height: 18px; flex-shrink: 0; }
 .lang-switch summary::after {
-    content: ''; width: 6px; height: 6px; margin: -3px 0 0 2px;
-    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s;
+    content: ''; width: 6px; height: 6px; margin-left: 2px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg); transition: transform 0.2s;
 }
-.lang-switch[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.lang-switch[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 .lang-switch summary:hover, .lang-switch[open] summary { color: var(--accent); }
 .lang-switch summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 #nav-menu .lang-menu {
@@ -998,7 +999,7 @@ html:lang(ko) {
     --font-serif: 'Playfair Display', 'Noto Serif KR', 'AppleMyungjo', serif;
 }
 html:lang(zh) body, html:lang(ja) body, html:lang(ko) body { line-height: 1.85; }
-html:lang(zh) :is(h1, h2, h3, h4), html:lang(ja) :is(h1, h2, h3, h4), html:lang(ko) :is(h1, h2, h3, h4) { line-height: 1.4; letter-spacing: 0.02em; }
+html:lang(zh) :is(h1, h2, h3, h4), html:lang(ja) :is(h1, h2, h3, h4), html:lang(ko) :is(h1, h2, h3, h4) { line-height: 1.4; letter-spacing: 0.02em; text-wrap: balance; }
 html:lang(zh) .sub-title, html:lang(ja) .sub-title, html:lang(ko) .sub-title { letter-spacing: 2px; }
 html:lang(zh) .btn, html:lang(ja) .btn, html:lang(ko) .btn,
 html:lang(zh) .read-more-btn, html:lang(ja) .read-more-btn, html:lang(ko) .read-more-btn { letter-spacing: 0.5px; }
