@@ -14,6 +14,25 @@
         renderArticle();
     }
 
+    // --- 語言切換選單 ---
+    // 切換語言時保留目前的網址參數與錨點 (例如文章頁的 ?a=代號)
+    document.querySelectorAll('.lang-menu a').forEach(link => {
+        if (location.search || location.hash) {
+            link.setAttribute('href', link.getAttribute('href').split(/[?#]/)[0] + location.search + location.hash);
+        }
+    });
+    // 點選單外面或按 Esc 收起
+    const langSwitches = document.querySelectorAll('.lang-switch');
+    document.addEventListener('click', (e) => {
+        langSwitches.forEach(d => { if (d.open && !d.contains(e.target)) d.open = false; });
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        langSwitches.forEach(d => {
+            if (d.open) { d.open = false; d.querySelector('summary').focus(); }
+        });
+    });
+
     // --- 手機選單 ---
     const toggle = document.querySelector('.menu-toggle');
     const navMenu = document.getElementById('nav-menu');
@@ -109,6 +128,63 @@
     const status = document.getElementById('formStatus');
     const btnLabel = submitBtn.textContent;
 
+    // 表單訊息：依頁面語言 (<html lang>) 顯示；伺服器回傳 code，對應到這裡的文字
+    const FORM_TEXT = {
+        en: {
+            verify: 'Please complete the security verification.',
+            sending: 'Sending...',
+            success: 'Thank you! Your message has been sent. We will get back to you shortly.',
+            network: 'Network error. Please check your connection and try again.',
+            invalid: 'Invalid request.',
+            too_long: 'Message is too long.',
+            missing: 'Please fill in all fields.',
+            bad_email: 'Please enter a valid email address.',
+            unavailable: 'The contact form is temporarily unavailable. Please try again later.',
+            verify_failed: 'Security verification failed. Please try again.',
+            send_failed: 'Sorry, your message could not be sent. Please try again later.'
+        },
+        zh: {
+            verify: '請先完成安全驗證。',
+            sending: '傳送中…',
+            success: '感謝您的來信！訊息已成功送出，我們會盡快與您聯繫。',
+            network: '網路連線異常，請檢查連線後再試一次。',
+            invalid: '請求無效。',
+            too_long: '訊息內容過長。',
+            missing: '請填寫所有欄位。',
+            bad_email: '請輸入有效的 Email 地址。',
+            unavailable: '聯絡表單暫時無法使用，請稍後再試。',
+            verify_failed: '安全驗證未通過，請再試一次。',
+            send_failed: '很抱歉，訊息未能送出，請稍後再試。'
+        },
+        ja: {
+            verify: 'セキュリティ認証を完了してください。',
+            sending: '送信中…',
+            success: 'お問い合わせありがとうございます。メッセージを送信しました。担当者より折り返しご連絡いたします。',
+            network: 'ネットワークエラーが発生しました。接続をご確認のうえ、再度お試しください。',
+            invalid: '無効なリクエストです。',
+            too_long: 'メッセージが長すぎます。',
+            missing: 'すべての項目をご入力ください。',
+            bad_email: '有効なメールアドレスをご入力ください。',
+            unavailable: '現在お問い合わせフォームをご利用いただけません。しばらくしてから再度お試しください。',
+            verify_failed: 'セキュリティ認証に失敗しました。再度お試しください。',
+            send_failed: '申し訳ございません。メッセージを送信できませんでした。しばらくしてから再度お試しください。'
+        },
+        ko: {
+            verify: '보안 인증을 완료해 주세요.',
+            sending: '전송 중…',
+            success: '문의해 주셔서 감사합니다. 메시지가 전송되었으며, 빠른 시일 내에 연락드리겠습니다.',
+            network: '네트워크 오류가 발생했습니다. 연결 상태를 확인한 후 다시 시도해 주세요.',
+            invalid: '잘못된 요청입니다.',
+            too_long: '메시지가 너무 깁니다.',
+            missing: '모든 항목을 입력해 주세요.',
+            bad_email: '올바른 이메일 주소를 입력해 주세요.',
+            unavailable: '현재 문의 양식을 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+            verify_failed: '보안 인증에 실패했습니다. 다시 시도해 주세요.',
+            send_failed: '죄송합니다. 메시지를 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.'
+        }
+    };
+    const t = FORM_TEXT[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || FORM_TEXT.en;
+
     function showStatus(message, type) {
         status.textContent = message;
         status.className = 'form-status form-full' + (type ? ' ' + type : '');
@@ -119,12 +195,12 @@
 
         const data = new FormData(form);
         if (!data.get('cf-turnstile-response')) {
-            showStatus('Please complete the security verification.', 'error');
+            showStatus(t.verify, 'error');
             return;
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+        submitBtn.textContent = t.sending;
         showStatus('', '');
 
         try {
@@ -137,12 +213,12 @@
 
             if (res.ok && result.ok) {
                 form.reset();
-                showStatus('Thank you! Your message has been sent. We will get back to you shortly.', 'success');
+                showStatus(t.success, 'success');
             } else {
-                showStatus(result.error || 'Sorry, your message could not be sent. Please try again later.', 'error');
+                showStatus(t[result.code] || t.send_failed, 'error');
             }
         } catch (err) {
-            showStatus('Network error. Please check your connection and try again.', 'error');
+            showStatus(t.network, 'error');
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = btnLabel;

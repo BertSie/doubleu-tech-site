@@ -22,6 +22,8 @@
     --white: #ffffff;
     --radius: 4px;
     --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    --font-sans: 'Montserrat', sans-serif;      /* 內文字體 (各語言版本在檔案最後覆寫) */
+    --font-serif: 'Playfair Display', serif;    /* 標題字體 */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -46,7 +48,7 @@ html { scroll-padding-top: 110px; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.6;
     color: var(--text-main);
     background: var(--white);
@@ -65,7 +67,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
 
-h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary-dark); }
+h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--primary-dark); }
 
 /* --- 2. 按鈕系統 --- */
 .btn {
@@ -73,7 +75,7 @@ h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary-da
     padding: 14px 35px;
     font-weight: 700;
     font-size: 14px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-sans);
     border-radius: var(--radius);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -264,7 +266,7 @@ h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary-da
     margin-bottom: 15px;
     line-height: 1.4;
     color: var(--primary-dark);
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-serif);
 }
 
 .insight-desc {
@@ -288,7 +290,7 @@ h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary-da
     border-bottom: 1px solid #ddd;
     padding: 12px 0;
     font-size: 16px;
-    font-family: 'Montserrat', sans-serif; /* 強制繼承主體字體 */
+    font-family: var(--font-sans); /* 強制繼承主體字體 */
     background: transparent;
     transition: 0.3s;
     color: var(--text-main);
@@ -300,14 +302,14 @@ h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--primary-da
 
 /* 統一 Placeholder 樣式 (關鍵修正) */
 ::placeholder {
-    font-family: 'Montserrat', sans-serif !important;
+    font-family: var(--font-sans) !important;
     font-size: 14px;
     color: var(--text-light);
     opacity: 0.7;
 }
 
-input::placeholder { font-family: 'Montserrat', sans-serif !important; }
-textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
+input::placeholder { font-family: var(--font-sans) !important; }
+textarea::placeholder { font-family: var(--font-sans) !important; }
 
 /* 安全欄位與 Turnstile */
 .hp-field { position: absolute; left: -5000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
@@ -411,7 +413,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .legal-content a { color: var(--accent-text); text-decoration: underline; }
 
 .not-found { padding: 140px 0; text-align: center; }
-.not-found .code { font-family: 'Playfair Display', serif; font-size: 96px; color: var(--accent); line-height: 1; }
+.not-found .code { font-family: var(--font-serif); font-size: 96px; color: var(--accent); line-height: 1; }
 .not-found h1 { font-size: 36px; margin: 20px 0 15px; }
 .not-found p { color: var(--text-light); margin-bottom: 35px; }
 
@@ -426,7 +428,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
     opacity: 0.9;
 }
 .footer-brand p { font-size: 14px; max-width: 360px; }
-.footer h4 { font-family: 'Montserrat', sans-serif; color: var(--white); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+.footer h4 { font-family: var(--font-sans); color: var(--white); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
 .footer-col li { margin-bottom: 10px; font-size: 14px; }
 .footer-col a:hover, .footer-bottom a:hover { color: var(--accent); }
 .footer-bottom {
@@ -457,7 +459,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .svc-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 .svc-stat { border-left: 1px solid rgba(255,255,255,0.15); padding-left: 25px; }
 .svc-stat:first-child { border-left: none; padding-left: 0; }
-.svc-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 48px; line-height: 1; color: var(--accent); margin-bottom: 12px; }
+.svc-stat strong { display: block; font-family: var(--font-serif); font-size: 48px; line-height: 1; color: var(--accent); margin-bottom: 12px; }
 .svc-stat span { color: rgba(255,255,255,0.75); font-size: 14px; }
 
 /* 市場落差：期待 vs 現實 */
@@ -500,11 +502,11 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,0,0,0.08); }
 .svc-card { display: flex; flex-direction: column; }
 .svc-card > .read-more-btn { margin-top: auto; padding-top: 6px; align-self: flex-start; }
-.svc-num { font-family: 'Playfair Display', serif; font-size: 40px; color: #dfe4e9; line-height: 1; }
+.svc-num { font-family: var(--font-serif); font-size: 40px; color: #dfe4e9; line-height: 1; }
 .svc-card h3 { font-size: 26px; margin: 12px 0 14px; }
 .svc-card > p { color: var(--text-light); font-size: 15px; margin-bottom: 22px; }
 .svc-card .service-list { grid-template-columns: 1fr; gap: 12px; margin-top: 0; }
-.svc-quote { margin-top: 55px; text-align: center; font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; color: var(--primary-dark); }
+.svc-quote { margin-top: 55px; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 24px; color: var(--primary-dark); }
 
 /* 合作流程四步驟 */
 .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; position: relative; counter-reset: step; }
@@ -513,7 +515,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .process-step .dot {
     width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 50%; background: var(--white); border: 2px solid var(--accent);
     display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
-    font-family: 'Playfair Display', serif; font-size: 22px; color: var(--accent);
+    font-family: var(--font-serif); font-size: 22px; color: var(--accent);
 }
 .process-step:last-child .dot { background: var(--accent); color: var(--white); }
 .process-step h3 { font-size: 22px; margin-bottom: 10px; }
@@ -649,7 +651,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .case-layout { display: grid; grid-template-columns: 1fr 320px; gap: 60px; padding: 80px 0 100px; align-items: start; }
 .case-step { display: grid; grid-template-columns: 56px 1fr; gap: 0 22px; margin-bottom: 50px; }
 .case-step:last-child { margin-bottom: 0; }
-.case-step .num { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 20px; grid-row: span 2; }
+.case-step .num { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 20px; grid-row: span 2; }
 .case-step h2 { font-size: 28px; margin: 8px 0 14px; }
 .case-step p, .case-step li { font-size: 16px; color: #444; margin-bottom: 12px; }
 .case-step ul { list-style: none; }
@@ -659,7 +661,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .case-step.result .num { background: var(--accent); color: var(--white); }
 .case-aside { position: sticky; top: 130px; display: grid; gap: 20px; }
 .aside-box { background: var(--white); border: 1px solid #e3e7eb; border-radius: 10px; padding: 26px; }
-.aside-box h4 { font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
+.aside-box h4 { font-family: var(--font-sans); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
 .aside-box dl dt { font-size: 12px; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 1px; }
 .aside-box dl dd { font-size: 14px; color: var(--primary-dark); margin-bottom: 12px; }
 .aside-box dl dd:last-child { margin-bottom: 0; }
@@ -667,7 +669,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .tag-list a, .tag-list span { font-size: 13px; border: 1px solid #dfe4e9; border-radius: 20px; padding: 6px 12px; color: var(--primary-dark); }
 .tag-list a:hover { border-color: var(--accent); color: var(--accent); }
 .aside-box.cta { background: var(--primary-dark); border-color: var(--primary-dark); color: rgba(255,255,255,0.8); font-size: 14px; }
-.aside-box.cta h4 { color: var(--white); font-size: 18px; letter-spacing: 0; text-transform: none; font-family: 'Playfair Display', serif; }
+.aside-box.cta h4 { color: var(--white); font-size: 18px; letter-spacing: 0; text-transform: none; font-family: var(--font-serif); }
 .aside-box.cta .btn { width: 100%; margin-top: 18px; background: var(--accent-text); border-color: var(--accent-text); color: var(--white); padding: 12px 20px; }
 .case-source { font-size: 13px; color: var(--text-light); margin-top: 40px; }
 .case-source a { color: var(--accent-text); text-decoration: underline; }
@@ -694,7 +696,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .persp-card h3 { font-size: 22px; line-height: 1.35; margin-bottom: 12px; }
 .persp-card p { font-size: 14px; color: var(--text-light); margin-bottom: 20px; flex: 1; }
 .persp-empty { background: var(--white); border: 1px dashed #cfd6dd; border-radius: 10px; padding: 50px 30px; text-align: center; color: var(--text-light); }
-.persp-empty strong { display: block; font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary-dark); margin-bottom: 10px; }
+.persp-empty strong { display: block; font-family: var(--font-serif); font-size: 24px; color: var(--primary-dark); margin-bottom: 10px; }
 
 .article-hero { padding: 90px 0 50px; background: linear-gradient(135deg, #ffffff 0%, #f4f6f8 100%); }
 .article-hero .container, .article-wrap { max-width: 800px; }
@@ -711,7 +713,7 @@ textarea::placeholder { font-family: 'Montserrat', sans-serif !important; }
 .article-body ol { list-style: decimal; }
 .article-body li { font-size: 17px; line-height: 1.8; color: #3a3a3a; margin-bottom: 8px; }
 .article-body a { color: var(--accent-text); text-decoration: underline; }
-.article-body blockquote { border-left: 4px solid var(--accent); background: var(--grey-bg); padding: 20px 25px; margin: 30px 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: var(--primary-dark); }
+.article-body blockquote { border-left: 4px solid var(--accent); background: var(--grey-bg); padding: 20px 25px; margin: 30px 0; font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--primary-dark); }
 .article-body img { border-radius: 8px; margin: 30px 0; }
 .article-cta { margin: 60px 0 90px; background: var(--primary-dark); border-radius: 10px; padding: 40px; color: rgba(255,255,255,0.8); display: flex; justify-content: space-between; align-items: center; gap: 25px; flex-wrap: wrap; }
 .article-cta h3 { color: var(--white); font-size: 24px; margin-bottom: 6px; }
@@ -816,7 +818,7 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
 }
 .hv-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 18px; }
 .hv-node { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid #e3e7eb; border-radius: 10px; background: var(--white); }
-.hv-node strong { display: block; font-family: 'Playfair Display', serif; font-size: 19px; color: var(--primary-dark); line-height: 1.25; }
+.hv-node strong { display: block; font-family: var(--font-serif); font-size: 19px; color: var(--primary-dark); line-height: 1.25; }
 .hv-node span:not(.hv-icon) { display: block; font-size: 13px; color: var(--text-light); margin-top: 2px; }
 .hv-icon { width: 46px; height: 46px; border-radius: 10px; background: var(--grey-bg); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .hv-icon svg { width: 24px; height: 24px; }
@@ -847,7 +849,7 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
 .gb-side p { font-size: 14px; color: var(--text-light); }
 .gb-span { position: relative; z-index: 2; margin: 0 -8px; background: var(--primary-dark); border-radius: 14px; padding: 26px 28px 28px; box-shadow: 0 25px 55px rgba(15,35,50,0.25); }
 .gb-arch { display: block; width: 100%; height: auto; color: var(--accent); margin-bottom: 14px; }
-.gb-brand { display: block; text-align: center; font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); margin-bottom: 18px; }
+.gb-brand { display: block; text-align: center; font-family: var(--font-serif); font-size: 22px; color: var(--white); margin-bottom: 18px; }
 .gb-frictions { display: grid; gap: 12px; }
 .gb-frictions li { display: flex; align-items: flex-start; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 14px; }
 .gb-ficon { width: 36px; height: 36px; border-radius: 8px; background: rgba(235,97,27,0.16); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -944,3 +946,71 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
 .article-body figcaption { margin-top: 10px; font-size: 14px; color: var(--text-light); text-align: center; }
 .article-body figure.article-cover { margin-top: 0; }
 .article-source { font-size: 14px !important; color: var(--text-light) !important; border-top: 1px solid #eef1f4; padding-top: 20px; margin-top: 40px; word-break: break-all; }
+/* --- 22. 語言切換選單 (導覽列右上角) --- */
+.lang-item { position: relative; }
+.lang-switch summary {
+    list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer;
+    font-weight: 600; font-size: 14px; color: var(--primary-dark); padding: 6px 2px; user-select: none;
+}
+.lang-switch summary::-webkit-details-marker { display: none; }
+.lang-switch summary svg { width: 18px; height: 18px; flex-shrink: 0; }
+.lang-switch summary::after {
+    content: ''; width: 6px; height: 6px; margin: -3px 0 0 2px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s;
+}
+.lang-switch[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.lang-switch summary:hover, .lang-switch[open] summary { color: var(--accent); }
+.lang-switch summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+#nav-menu .lang-menu {
+    position: absolute; right: -10px; top: calc(100% + 14px); display: block; min-width: 180px; padding: 6px;
+    background: var(--white); border: 1px solid #e6eaee; border-radius: 8px; box-shadow: 0 14px 34px rgba(15,35,50,0.14); z-index: 1100;
+}
+#nav-menu .lang-menu a {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 10px 14px; border-radius: 6px; font-size: 15px; font-weight: 500; text-transform: none; letter-spacing: 0;
+}
+#nav-menu .lang-menu a:hover { background: var(--grey-bg); color: var(--accent); }
+#nav-menu .lang-menu a[aria-current="true"] { color: var(--accent); font-weight: 700; }
+#nav-menu .lang-menu a[aria-current="true"]::after { content: '✓'; font-size: 13px; }
+
+@media (max-width: 768px) {
+    .lang-item { width: 100%; border-top: 1px solid #eef1f4; padding-top: 14px; }
+    .lang-switch summary { justify-content: center; }
+    #nav-menu .lang-menu {
+        position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 0;
+        margin-top: 8px; padding: 0; border: none; box-shadow: none;
+    }
+    #nav-menu .lang-menu a { justify-content: center; background: var(--grey-bg); }
+}
+
+/* --- 23. 中文 / 日文 / 韓文版本：字體與排版 ---
+   英文字母仍使用 Montserrat / Playfair Display，中日韓文字自動改用對應的 Noto 黑體 / 明體 */
+html:lang(zh) {
+    --font-sans: 'Montserrat', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    --font-serif: 'Playfair Display', 'Noto Serif TC', 'PMingLiU', serif;
+}
+html:lang(ja) {
+    --font-sans: 'Montserrat', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+    --font-serif: 'Playfair Display', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+html:lang(ko) {
+    --font-sans: 'Montserrat', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-serif: 'Playfair Display', 'Noto Serif KR', 'AppleMyungjo', serif;
+}
+html:lang(zh) body, html:lang(ja) body, html:lang(ko) body { line-height: 1.85; }
+html:lang(zh) :is(h1, h2, h3, h4), html:lang(ja) :is(h1, h2, h3, h4), html:lang(ko) :is(h1, h2, h3, h4) { line-height: 1.4; letter-spacing: 0.02em; }
+html:lang(zh) .sub-title, html:lang(ja) .sub-title, html:lang(ko) .sub-title { letter-spacing: 2px; }
+html:lang(zh) .btn, html:lang(ja) .btn, html:lang(ko) .btn,
+html:lang(zh) .read-more-btn, html:lang(ja) .read-more-btn, html:lang(ko) .read-more-btn { letter-spacing: 0.5px; }
+/* 中日文避頭尾 (句號、逗號不放在行首)；韓文以詞為單位換行 */
+html:lang(zh) body, html:lang(ja) body { line-break: strict; }
+html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+/* 中日韓字形視覺上較大，大標題略為縮小 */
+html:lang(zh) .hero h1, html:lang(ja) .hero h1, html:lang(ko) .hero h1 { font-size: 46px; }
+html:lang(zh) .main-title, html:lang(ja) .main-title, html:lang(ko) .main-title { font-size: 34px; }
+html:lang(zh) .svc-quote, html:lang(ja) .svc-quote, html:lang(ko) .svc-quote,
+html:lang(zh) .article-body blockquote, html:lang(ja) .article-body blockquote, html:lang(ko) .article-body blockquote { font-style: normal; }
+@media (max-width: 768px) {
+    html:lang(zh) .hero h1, html:lang(ja) .hero h1, html:lang(ko) .hero h1 { font-size: 34px; }
+    html:lang(zh) .main-title, html:lang(ja) .main-title, html:lang(ko) .main-title { font-size: 27px; }
+}

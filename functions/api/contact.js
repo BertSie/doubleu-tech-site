@@ -32,19 +32,19 @@ async function handleContact(request, env) {
     if (origin) {
         let sameSite = false;
         try { sameSite = new URL(origin).host === new URL(request.url).host; } catch { /* 格式錯誤視為不同網站 */ }
-        if (!sameSite) return json({ ok: false, error: 'Invalid request.' }, 403);
+        if (!sameSite) return json({ ok: false, code: 'invalid', error: 'Invalid request.' }, 403);
     }
 
     // --- 內容過大直接拒絕 ---
     if (Number(request.headers.get('Content-Length') || 0) > 20000) {
-        return json({ ok: false, error: 'Message is too long.' }, 413);
+        return json({ ok: false, code: 'too_long', error: 'Message is too long.' }, 413);
     }
 
     let form;
     try {
         form = await request.formData();
     } catch {
-        return json({ ok: false, error: 'Invalid request.' }, 400);
+        return json({ ok: false, code: 'invalid', error: 'Invalid request.' }, 400);
     }
 
     // --- Honeypot：機器人填了隱藏欄位 → 假裝成功，但不轉送 ---
@@ -57,19 +57,19 @@ async function handleContact(request, env) {
     for (const key of Object.keys(FORM_FIELDS)) {
         const value = String(form.get(key) || '').trim();
         if (!value || value.length > MAX_LENGTH[key]) {
-            return json({ ok: false, error: 'Please fill in all fields.' }, 400);
+            return json({ ok: false, code: 'missing', error: 'Please fill in all fields.' }, 400);
         }
         values[key] = value;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-        return json({ ok: false, error: 'Please enter a valid email address.' }, 400);
+        return json({ ok: false, code: 'bad_email', error: 'Please enter a valid email address.' }, 400);
     }
 
     // --- 伺服器設定檢查 ---
     const formResponseUrl = toFormResponseUrl(env.GOOGLE_FORM_URL);
     if (!env.TURNSTILE_SECRET_KEY || !formResponseUrl) {
         console.error('TURNSTILE_SECRET_KEY or GOOGLE_FORM_URL is missing or invalid');
-        return json({ ok: false, error: 'The contact form is temporarily unavailable. Please try again later.' }, 500);
+        return json({ ok: false, code: 'unavailable', error: 'The contact form is temporarily unavailable. Please try again later.' }, 500);
     }
 
     // --- Turnstile 伺服器端驗證 ---
@@ -86,7 +86,7 @@ async function handleContact(request, env) {
     const outcome = await verifyRes.json().catch(() => ({ success: false }));
     if (!outcome.success) {
         console.error('Turnstile verification failed', outcome['error-codes']);
-        return json({ ok: false, error: 'Security verification failed. Please try again.' }, 403);
+        return json({ ok: false, code: 'verify_failed', error: 'Security verification failed. Please try again.' }, 403);
     }
 
     // --- 轉送 Google Form ---
@@ -99,11 +99,11 @@ async function handleContact(request, env) {
         const googleRes = await fetch(formResponseUrl, { method: 'POST', body, redirect: 'manual' });
         if (googleRes.status >= 400) {
             console.error('Google Form responded with', googleRes.status);
-            return json({ ok: false, error: 'Sorry, your message could not be sent. Please try again later.' }, 502);
+            return json({ ok: false, code: 'send_failed', error: 'Sorry, your message could not be sent. Please try again later.' }, 502);
         }
     } catch (err) {
         console.error('Google Form request failed', err);
-        return json({ ok: false, error: 'Sorry, your message could not be sent. Please try again later.' }, 502);
+        return json({ ok: false, code: 'send_failed', error: 'Sorry, your message could not be sent. Please try again later.' }, 502);
     }
 
     return json({ ok: true });

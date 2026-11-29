@@ -48,6 +48,49 @@ const perspectivesData = [
 ];
 
 // ---------- 以下為顯示用程式，一般不需要修改 ----------
+// 其他語言 (選填)：文章裡加 zh / ja / ko: { title, summary, body }，中文、日文、韓文版網站就會顯示翻譯；沒填就顯示英文。
+
+const PERSP_LANG = ['zh', 'ja', 'ko'].includes((document.documentElement.lang || 'en').slice(0, 2).toLowerCase())
+    ? document.documentElement.lang.slice(0, 2).toLowerCase() : 'en';
+
+// 各語言網站的網址前綴 (canonical 用)
+const PERSP_PREFIX = { en: '', zh: '/zh-tw', ja: '/ja', ko: '/ko' }[PERSP_LANG];
+
+const PERSP_UI = {
+    en: {
+        emptyTitle: 'First article coming soon',
+        emptyText: "Practical perspectives on entering Taiwan's tech supply chain — published monthly.",
+        read: 'Read article', allNews: 'All news', allPersp: 'All perspectives',
+        news: 'News', persp: 'Perspectives', notFound: 'Article not found', moved: 'This article may have moved.',
+        press: 'Press Release', by: 'By', minRead: (n) => `${n} min read`, source: 'Original release:'
+    },
+    zh: {
+        emptyTitle: '第一篇文章即將推出',
+        emptyText: '進入台灣科技供應鏈的實戰觀點，每月更新。',
+        read: '閱讀文章', allNews: '所有新聞', allPersp: '所有觀點文章',
+        news: '新聞', persp: '觀點', notFound: '找不到這篇文章', moved: '這篇文章可能已經移動。',
+        press: '新聞稿', by: '作者', minRead: (n) => `閱讀時間約 ${n} 分鐘`, source: '新聞稿原文：'
+    },
+    ja: {
+        emptyTitle: '最初の記事を近日公開予定',
+        emptyText: '台湾のテック・サプライチェーン参入に役立つ実践的な視点を、毎月お届けします。',
+        read: '記事を読む', allNews: 'ニュース一覧', allPersp: 'コラム一覧',
+        news: 'ニュース', persp: 'コラム', notFound: '記事が見つかりません', moved: 'この記事は移動した可能性があります。',
+        press: 'プレスリリース', by: '著者：', minRead: (n) => `約${n}分で読めます`, source: 'プレスリリース原文：'
+    },
+    ko: {
+        emptyTitle: '첫 번째 아티클이 곧 공개됩니다',
+        emptyText: '대만 테크 공급망 진출을 위한 실전 인사이트를 매월 전해 드립니다.',
+        read: '아티클 보기', allNews: '전체 뉴스', allPersp: '전체 아티클',
+        news: '뉴스', persp: '아티클', notFound: '아티클을 찾을 수 없습니다', moved: '이 아티클은 이동되었을 수 있습니다.',
+        press: '보도자료', by: '작성자', minRead: (n) => `읽는 시간 약 ${n}분`, source: '보도자료 원문:'
+    }
+}[PERSP_LANG];
+
+// 取得目前語言的欄位 (沒有翻譯就用英文)
+function perspText(item, field) {
+    return (item[PERSP_LANG] && item[PERSP_LANG][field]) || item[field];
+}
 
 function getPublishedPerspectives() {
     return perspectivesData
@@ -57,12 +100,17 @@ function getPublishedPerspectives() {
 
 function formatPerspectiveDate(dateStr) {
     const [y, m] = dateStr.split('-').map(Number);
+    if (PERSP_LANG === 'zh') return `${y} 年 ${m} 月`;
+    if (PERSP_LANG === 'ja') return `${y}年${m}月`;
+    if (PERSP_LANG === 'ko') return `${y}년 ${m}월`;
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     return `${months[m - 1]} ${y}`;
 }
 
+// 閱讀時間：英文以字數計 (每分鐘 220 字)，中日韓以字元數計 (每分鐘約 450 字)
 function readingMinutes(text) {
-    return Math.max(1, Math.round(text.trim().split(/\s+/).length / 220));
+    const words = PERSP_LANG === 'en' ? text.trim().split(/\s+/).length : text.replace(/\s+/g, '').length / 2;
+    return Math.max(1, Math.round(words / 220));
 }
 
 function escapeHtml(str) {
@@ -70,8 +118,10 @@ function escapeHtml(str) {
 }
 
 // 只允許 http(s)、mailto 和站內相對路徑，避免 javascript: 之類的連結
+// 站內圖片 (assets/...) 一律轉成根目錄路徑，讓各語言資料夾底下的頁面也找得到
 function safeUrl(url) {
-    return /^(https?:\/\/|mailto:|\/|\.\/|assets\/|[a-z0-9-]+\.html)/i.test(url) ? url : '#';
+    if (/^assets\//i.test(url)) return '/' + url;
+    return /^(https?:\/\/|mailto:|\/|\.\/|[a-z0-9-]+\.html)/i.test(url) ? url : '#';
 }
 
 function figureHtml(src, caption) {
@@ -95,8 +145,10 @@ function markdownToHtml(md) {
     let para = [];
     let list = null;
 
+    // 中日文段落換行時不要插入空格
+    const joiner = PERSP_LANG === 'zh' || PERSP_LANG === 'ja' ? '' : ' ';
     const flushPara = () => {
-        if (para.length) { html += `<p>${inline(para.join(' '))}</p>`; para = []; }
+        if (para.length) { html += `<p>${inline(para.join(joiner))}</p>`; para = []; }
     };
     const closeList = () => {
         if (list) { html += `</${list}>`; list = null; }
@@ -157,8 +209,8 @@ function renderPerspectives(containerId, limit = null) {
     if (!items.length) {
         container.innerHTML = `
             <div class="persp-empty">
-                <strong>First article coming soon</strong>
-                Practical perspectives on entering Taiwan's tech supply chain — published monthly.
+                <strong>${PERSP_UI.emptyTitle}</strong>
+                ${PERSP_UI.emptyText}
             </div>`;
         return;
     }
@@ -167,9 +219,9 @@ function renderPerspectives(containerId, limit = null) {
         <a href="perspective.html?a=${encodeURIComponent(item.slug)}" class="persp-card">
             ${item.cover ? `<img class="persp-cover" src="${escapeHtml(safeUrl(item.cover))}" alt="" loading="lazy">` : ''}
             <div class="persp-meta">${escapeHtml(item.category)} <span>· ${formatPerspectiveDate(item.date)}</span></div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.summary)}</p>
-            <span class="read-more-btn">Read article &rarr;</span>
+            <h3>${escapeHtml(perspText(item, 'title'))}</h3>
+            <p>${escapeHtml(perspText(item, 'summary'))}</p>
+            <span class="read-more-btn">${PERSP_UI.read} &rarr;</span>
         </a>`).join('') + '</div>';
 }
 
@@ -196,50 +248,52 @@ function renderArticle() {
         : getPublishedPerspectives().find(p => p.slug === params.get('a'));
 
     const back = isNews
-        ? '<a href="insights.html#news" class="read-more-btn">&larr; All news</a>'
-        : '<a href="insights.html#perspectives" class="read-more-btn">&larr; All perspectives</a>';
+        ? `<a href="insights.html#news" class="read-more-btn">&larr; ${PERSP_UI.allNews}</a>`
+        : `<a href="insights.html#perspectives" class="read-more-btn">&larr; ${PERSP_UI.allPersp}</a>`;
 
     if (!item) {
-        document.title = 'Article not found | Double U';
+        document.title = `${PERSP_UI.notFound} | Double U`;
         setHeadTag('meta', 'name', 'robots', 'content', 'noindex');
         hero.innerHTML = `
-            <span class="sub-title">${isNews ? 'News' : 'Perspectives'}</span>
-            <h1>Article not found</h1>
-            <p class="summary">This article may have moved. ${back}</p>`;
+            <span class="sub-title">${isNews ? PERSP_UI.news : PERSP_UI.persp}</span>
+            <h1>${PERSP_UI.notFound}</h1>
+            <p class="summary">${PERSP_UI.moved} ${back}</p>`;
         body.innerHTML = '';
         return;
     }
 
-    const summary = isNews ? item.desc : item.summary;
-    document.title = `${item.title} | Double U ${isNews ? 'News' : 'Perspectives'}`;
+    const title = perspText(item, 'title');
+    const summary = isNews ? perspText(item, 'desc') : perspText(item, 'summary');
+    const text = perspText(item, 'body');
+    document.title = `${title} | Double U ${isNews ? PERSP_UI.news : PERSP_UI.persp}`;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', summary);
 
     // 正式網址 (canonical)：讓 Google 知道 www.doubleu-tech.com 才是正本，不要收錄 pages.dev 等重複網址
-    const canonical = `https://www.doubleu-tech.com/perspective?${isNews ? 'n' : 'a'}=${encodeURIComponent(item.slug)}`;
+    const canonical = `https://www.doubleu-tech.com${PERSP_PREFIX}/perspective?${isNews ? 'n' : 'a'}=${encodeURIComponent(item.slug)}`;
     setHeadTag('link', 'rel', 'canonical', 'href', canonical);
     setHeadTag('meta', 'property', 'og:url', 'content', canonical);
 
     const meta = isNews
-        ? `Press Release <span>· ${escapeHtml(item.date)}</span>`
+        ? `${PERSP_UI.press} <span>· ${escapeHtml(typeof newsDate === 'function' ? newsDate(item) : item.date)}</span>`
         : `${escapeHtml(item.category)} <span>· ${formatPerspectiveDate(item.date)}</span>`;
     const byline = isNews
         ? ''
-        : `<p class="article-byline">By <strong>${escapeHtml(item.author || 'Double U')}</strong> · ${readingMinutes(item.body)} min read</p>`;
+        : `<p class="article-byline">${PERSP_UI.by} <strong>${escapeHtml(item.author || 'Double U')}</strong> · ${PERSP_UI.minRead(readingMinutes(text))}</p>`;
 
     hero.innerHTML = `
         ${back}
         <div class="persp-meta" style="margin-top: 25px;">${meta}</div>
-        <h1>${escapeHtml(item.title)}</h1>
+        <h1>${escapeHtml(title)}</h1>
         <p class="summary">${escapeHtml(summary)}</p>
         ${byline}`;
 
     const cover = isNews ? item.image : item.cover;
     const coverAlt = isNews ? (item.imageAlt || '') : '';
     let html = cover ? figureHtml(cover, coverAlt).replace('<figure>', '<figure class="article-cover">') : '';
-    html += markdownToHtml(item.body);
+    html += markdownToHtml(text);
     if (isNews && item.link && item.link !== '#') {
-        html += `<p class="article-source">Original release: <a href="${escapeHtml(safeUrl(item.link))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.link)}</a></p>`;
+        html += `<p class="article-source">${PERSP_UI.source} <a href="${escapeHtml(safeUrl(item.link))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.link)}</a></p>`;
     }
     body.innerHTML = html;
 }

@@ -1,15 +1,18 @@
-// news-data.js — 首頁與 Insights 頁「News」新聞卡片的資料
+// news-data.js — 首頁與 Insights 頁「News」新聞卡片的資料 (英文、中文、日文、韓文版本共用)
 //
 // ===== 欄位說明 =====
-// title       標題
-// date        顯示日期 (例如 'DEC 2026')；新的放最上面
-// desc        一句話摘要
+// title       標題 (英文)
+// date        顯示日期，格式 'APRIL 2026' (英文月份 + 年)；新的放最上面
+//             中文 / 日文 / 韓文版會自動轉成「2026 年 4 月」「2026年4月」「2026년 4월」
+// desc        一句話摘要 (英文)
 // link        原始新聞稿網址 (外部連結)；沒有就寫 '#'
 // isExternal  link 是外部網址時填 true
 // 卡片上方的圖 (二選一)：
 //   image     照片路徑，例如 'assets/images/news/2026-12-example/cover.jpg' (建議 1200×630)
 //   imageAlt  照片說明 (給看不到圖的人與 Google)
-//   或 imgText + imgStyle  沒有照片時顯示的文字色塊
+//   或 imgText + imgStyle  沒有照片時顯示的文字色塊 (公司名稱，各語言共用)
+// 其他語言 (選填，沒填就顯示英文)：
+//   zh / ja / ko: { title: '...', desc: '...' }
 // 若要把整篇新聞稿放在自己網站上 (選填)：
 //   slug      網址代號，英文小寫、數字和 -，網址會是 perspective.html?n=這個代號
 //   body      內文，寫法和 perspectives-data.js 一樣 (Markdown)
@@ -24,6 +27,9 @@ const newsData = [
         title: "GIGABYTE and Fabric8Labs Deepen Liquid Cooling Collaboration",
         date: "JULY 2026",
         desc: "ECAM cold plates debut in Giga Computing's AMD Instinct™ MI355X GPU servers.",
+        zh: { title: "技嘉與 Fabric8Labs 深化液冷合作", desc: "ECAM 冷板首度導入技嘉 AMD Instinct™ MI355X GPU 伺服器。" },
+        ja: { title: "GIGABYTEとFabric8Labs、液冷分野での協業を強化", desc: "ECAMコールドプレートが、Giga ComputingのAMD Instinct™ MI355X搭載GPUサーバーに初採用。" },
+        ko: { title: "GIGABYTE와 Fabric8Labs, 액체 냉각 협력 강화", desc: "ECAM 콜드 플레이트, Giga Computing의 AMD Instinct™ MI355X GPU 서버에 첫 탑재." },
         link: "https://www.gigacomputing.com/en/news-detail/085/",
         imgText: "GIGABYTE & FABRIC8LABS",
         imgStyle: "background: linear-gradient(135deg, #0b2545, #e8772e);",
@@ -33,6 +39,9 @@ const newsData = [
         title: "AOI Awarded $20.9M Texas Semiconductor Innovation Fund Grant",
         date: "APRIL 2026",
         desc: "Grant to advance semiconductor manufacturing in Sugar Land, Texas.",
+        zh: { title: "AOI 獲德州半導體創新基金 2,090 萬美元補助", desc: "補助將用於推進德州糖城 (Sugar Land) 的半導體製造。" },
+        ja: { title: "AOI、テキサス半導体イノベーション基金から2,090万ドルの助成を獲得", desc: "テキサス州シュガーランドにおける半導体製造の強化に充てられます。" },
+        ko: { title: "AOI, 텍사스 반도체 혁신 기금 2,090만 달러 지원 확보", desc: "텍사스주 슈거랜드의 반도체 제조 역량 강화에 활용될 예정입니다." },
         link: "https://investors.ao-inc.com/news-releases/news-release-details/aoi-awarded-209m-texas-semiconductor-innovation-fund-grant",
         imgText: "AOI Awarded $20.9M From TSIF",
         imgStyle: "background: linear-gradient(135deg, #003366, #0066cc);",
@@ -42,6 +51,9 @@ const newsData = [
         title: "AlixLabs to Demonstrate APS™ on 300mm UMC Wafers",
         date: "APRIL 2025",
         desc: "Demonstration at the 2025 CMC Conference.",
+        zh: { title: "AlixLabs 於聯電 300mm 晶圓展示 APS™ 技術", desc: "於 2025 年 CMC Conference 發表展示成果。" },
+        ja: { title: "AlixLabs、UMCの300mmウェーハでAPS™を実証", desc: "2025年のCMC Conferenceで発表。" },
+        ko: { title: "AlixLabs, UMC 300mm 웨이퍼에서 APS™ 시연", desc: "2025 CMC Conference에서 발표." },
         link: "https://www.alixlabs.com/2025/04/10/alixlabs-to-demonstrate-aps-on-300-millimeter-umc-wafers-at-the-2025-cmc-conference/",
         imgText: "ALIXLABS & UMC",
         imgStyle: "background:#cc272f;",
@@ -51,6 +63,9 @@ const newsData = [
         title: "KULR Awarded $6.7M by Texas Space Commission",
         date: "APRIL 2025",
         desc: "Funding to advance the cold temperature battery platform.",
+        zh: { title: "KULR 獲德州太空委員會 670 萬美元補助", desc: "資金將用於推進低溫電池平台的開發。" },
+        ja: { title: "KULR、テキサス宇宙委員会から670万ドルの助成を獲得", desc: "低温環境向けバッテリープラットフォームの開発を推進します。" },
+        ko: { title: "KULR, 텍사스 우주위원회로부터 670만 달러 지원 확보", desc: "저온 배터리 플랫폼 개발을 가속화하기 위한 자금입니다." },
         link: "https://kulr.ai/kulr-awarded-6-7m-by-texas-space-commission-to-advance-cold-temperature-kulr-one-space-battery-platform/",
         imgText: "KULR Awarded $6.7M from TSC",
         imgStyle: "background:linear-gradient(135deg,#1073a4,#E0C7F0);",
@@ -60,6 +75,9 @@ const newsData = [
         title: "Beammwave and Alpha Networks Agreement",
         date: "NOV 2024",
         desc: "Joint pre-study for next-generation Fixed Wireless Access products.",
+        zh: { title: "BeammWave 與明泰科技簽署合作協議", desc: "雙方將共同進行次世代固定無線接取 (FWA) 產品的前期研究。" },
+        ja: { title: "BeammWaveとAlpha Networksが協業契約を締結", desc: "次世代固定無線アクセス（FWA）製品の共同事前調査を実施します。" },
+        ko: { title: "BeammWave와 Alpha Networks, 협력 계약 체결", desc: "차세대 고정 무선 접속(FWA) 제품에 대한 공동 사전 연구를 진행합니다." },
         link: "https://beammwave.com/press-release/beammwave-and-alpha-networks-enters-into-an-agreement-to-do-a-joint-pre-study-for-the-next-generation-fixed-wireless-access-products/",
         imgText: "BEAMMWAVE & ALPHANETWORKS",
         imgStyle: "background:#812b77;",
@@ -69,31 +87,68 @@ const newsData = [
         title: "Future Strategic Initiatives",
         date: "IN THE PIPELINE",
         desc: "We are actively cultivating new partnerships across semiconductor and IoT value chains.",
-        link: "#", 
+        zh: { title: "未來策略佈局", desc: "我們正積極在半導體與物聯網價值鏈中拓展新的合作夥伴。" },
+        ja: { title: "今後の戦略的取り組み", desc: "半導体およびIoTのバリューチェーン全体で、新たなパートナーシップの構築を積極的に進めています。" },
+        ko: { title: "향후 전략적 이니셔티브", desc: "반도체 및 IoT 밸류체인 전반에서 새로운 파트너십을 적극적으로 발굴하고 있습니다." },
+        link: "#",
         imgText: "COMING SOON",
         imgStyle: "background:#eee; color:#999;",
         isExternal: false,
-        isDisabled: true 
+        isDisabled: true
     }
 ];
 
-/**
- * 渲染新聞卡片
- * @param {string} containerId - 容器的 ID (例如 'home-news-container' 或 'all-news-container')
- * @param {number} limit - 顯示數量 (null 則顯示全部)
- */
+// ---------- 以下為顯示用程式，一般不需要修改 ----------
+
+// 頁面語言：en / zh / ja / ko (依 <html lang="...">)
+const NEWS_LANG = ['zh', 'ja', 'ko'].includes((document.documentElement.lang || 'en').slice(0, 2).toLowerCase())
+    ? document.documentElement.lang.slice(0, 2).toLowerCase() : 'en';
+
+const NEWS_UI = {
+    en: { read: 'Read Article', pipeline: 'IN THE PIPELINE', soon: 'COMING SOON' },
+    zh: { read: '閱讀全文', pipeline: '籌備中', soon: '敬請期待' },
+    ja: { read: '記事を読む', pipeline: '準備中', soon: 'COMING SOON' },
+    ko: { read: '기사 보기', pipeline: '준비 중', soon: 'COMING SOON' }
+};
+
 function newsEsc(str) {
     return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// 站內圖片一律用根目錄路徑，讓 /zh-tw/、/ja/、/ko/ 底下的頁面也找得到
+function newsAsset(path) {
+    return /^assets\//.test(path || '') ? '/' + path : path;
+}
+
+// 取得目前語言的欄位 (沒有翻譯就用英文)
+function newsText(item, field) {
+    return (item[NEWS_LANG] && item[NEWS_LANG][field]) || item[field];
+}
+
+// 'APRIL 2026' → 依語言顯示日期
+function newsDate(item) {
+    if (item.date === 'IN THE PIPELINE') return NEWS_UI[NEWS_LANG].pipeline;
+    const m = String(item.date || '').match(/^([A-Za-z]+)\.?\s+(\d{4})$/);
+    if (NEWS_LANG === 'en' || !m) return item.date;
+    const month = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].indexOf(m[1].slice(0, 3).toUpperCase()) + 1;
+    if (!month) return item.date;
+    return { zh: `${m[2]} 年 ${month} 月`, ja: `${m[2]}年${month}月`, ko: `${m[2]}년 ${month}월` }[NEWS_LANG];
 }
 
 // 卡片上方：有照片用照片，沒有就用文字色塊
 function newsVisual(item) {
     if (item.image) {
-        return `<div class="insight-img has-photo"><img src="${newsEsc(item.image)}" alt="${newsEsc(item.imageAlt || item.title)}" loading="lazy"></div>`;
+        return `<div class="insight-img has-photo"><img src="${newsEsc(newsAsset(item.image))}" alt="${newsEsc(item.imageAlt || newsText(item, 'title'))}" loading="lazy"></div>`;
     }
-    return `<div class="insight-img" style="${newsEsc(item.imgStyle)}"><span>${newsEsc(item.imgText)}</span></div>`;
+    const label = item.imgText === 'COMING SOON' ? NEWS_UI[NEWS_LANG].soon : item.imgText;
+    return `<div class="insight-img" style="${newsEsc(item.imgStyle)}"><span>${newsEsc(label)}</span></div>`;
 }
 
+/**
+ * 渲染新聞卡片
+ * @param {string} containerId - 容器的 ID (例如 'home-news-container' 或 'page-news-container')
+ * @param {number} limit - 顯示數量 (null 則顯示全部)
+ */
 function renderNews(containerId, limit = null) {
     const container = document.getElementById(containerId);
     if (!container) return;
@@ -110,28 +165,25 @@ function renderNews(containerId, limit = null) {
         const href = onSite ? `perspective.html?n=${encodeURIComponent(item.slug)}`
             : (/^https?:\/\//i.test(item.link || '') ? item.link : '#');
         const isExternal = !onSite && item.isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+        const body = `
+                    <div class="insight-body">
+                        <span class="insight-date">${newsEsc(newsDate(item))}</span>
+                        <h3 class="insight-title">${newsEsc(newsText(item, 'title'))}</h3>
+                        <p class="insight-desc">${newsEsc(newsText(item, 'desc'))}</p>`;
 
         // 判斷是否為不可點擊狀態
         if (item.isDisabled) {
             htmlContent += `
                 <div class="insight-card" style="cursor: default; opacity: 0.8;">
-                    ${newsVisual(item)}
-                    <div class="insight-body">
-                        <span class="insight-date">${newsEsc(item.date)}</span>
-                        <h3 class="insight-title">${newsEsc(item.title)}</h3>
-                        <p class="insight-desc">${newsEsc(item.desc)}</p>
+                    ${newsVisual(item)}${body}
                     </div>
                 </div>
             `;
         } else {
             htmlContent += `
                 <a href="${newsEsc(href)}" ${isExternal} class="insight-card">
-                    ${newsVisual(item)}
-                    <div class="insight-body">
-                        <span class="insight-date">${newsEsc(item.date)}</span>
-                        <h3 class="insight-title">${newsEsc(item.title)}</h3>
-                        <p class="insight-desc">${newsEsc(item.desc)}</p>
-                        <span class="read-more-btn">Read Article &rarr;</span>
+                    ${newsVisual(item)}${body}
+                        <span class="read-more-btn">${NEWS_UI[NEWS_LANG].read} &rarr;</span>
                     </div>
                 </a>
             `;
