@@ -978,7 +978,7 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
     .lang-item { width: 100%; border-top: 1px solid #eef1f4; padding-top: 14px; }
     .lang-switch summary { justify-content: center; }
     #nav-menu .lang-menu {
-        position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 0;
+        position: static; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; min-width: 0;
         margin-top: 8px; padding: 0; border: none; box-shadow: none;
     }
     #nav-menu .lang-menu a { justify-content: center; background: var(--grey-bg); }
