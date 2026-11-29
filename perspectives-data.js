@@ -114,14 +114,16 @@ function readingMinutes(text) {
 }
 
 function escapeHtml(str) {
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 // 只允許 http(s)、mailto 和站內相對路徑，避免 javascript: 之類的連結
 // 站內圖片 (assets/...) 一律轉成根目錄路徑，讓各語言資料夾底下的頁面也找得到
 function safeUrl(url) {
+    url = String(url || '').trim();
     if (/^assets\//i.test(url)) return '/' + url;
-    return /^(https?:\/\/|mailto:|\/|\.\/|[a-z0-9-]+\.html)/i.test(url) ? url : '#';
+    // 外部網址 (http/https)、mailto、站內路徑 (/ 開頭但不能是 // 或 /\，那其實是外部網址)、站內頁面 (xxx.html)
+    return /^(https?:\/\/[^\s]+|mailto:[^\s]+|\/(?![\/\\])[^\s]*|\.\/[^\s]*|[a-z0-9-]+\.html([?#][^\s]*)?)$/i.test(url) ? url : '#';
 }
 
 function figureHtml(src, caption) {
@@ -131,15 +133,17 @@ function figureHtml(src, caption) {
 
 // 簡易 Markdown → HTML
 function markdownToHtml(md) {
-    const inline = (s) => escapeHtml(s)
+    // 粗體 / 斜體只套用在文字上，不碰已產生的 HTML 標籤 (避免網址裡的 * 弄壞連結)
+    const emphasis = (html) => html.split(/(<[^>]+>)/).map(part => part.startsWith('<') ? part : part
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')).join('');
+    const inline = (s) => emphasis(escapeHtml(s)
         .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => `<img src="${safeUrl(src)}" alt="${alt}" loading="lazy">`)
         .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, href) => {
             const url = safeUrl(href);
             const external = /^https?:\/\//i.test(url);
             return `<a href="${url}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${text}</a>`;
-        })
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        }));
 
     let html = '';
     let para = [];

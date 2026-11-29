@@ -15,11 +15,13 @@
     }
 
     // --- 語言切換選單 ---
-    // 切換語言時保留目前的網址參數與錨點 (例如文章頁的 ?a=代號)
+    // 切換語言時保留目前的網址參數與錨點 (例如文章頁的 ?a=代號、首頁的 #contact)
+    // 點下去的當下才組網址，所以頁面載入後才點過的錨點也會帶過去
     document.querySelectorAll('.lang-menu a').forEach(link => {
-        if (location.search || location.hash) {
-            link.setAttribute('href', link.getAttribute('href').split(/[?#]/)[0] + location.search + location.hash);
-        }
+        const base = link.getAttribute('href').split(/[?#]/)[0];
+        const update = () => link.setAttribute('href', base + location.search + location.hash);
+        update();
+        ['pointerdown', 'focus', 'click'].forEach(type => link.addEventListener(type, update));
     });
     // 點選單外面或按 Esc 收起
     const langSwitches = document.querySelectorAll('.lang-switch');

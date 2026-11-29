@@ -22,6 +22,11 @@ const FORM_FIELDS = {
 
 const MAX_LENGTH = { name: 200, email: 200, subject: 300, message: 5000 };
 
+// Turnstile token 只接受在這些網域取得的 (避免別的網站拿到的 token 拿來這裡用)
+const ALLOWED_HOSTNAMES = ['www.doubleu-tech.com', 'doubleu-tech.com'];
+
+const SEND_FAILED = { ok: false, code: 'send_failed', error: 'Sorry, your message could not be sent. Please try again later.' };
+
 export async function onRequestPost(context) {
     return handleContact(context.request, context.env);
 }
@@ -55,9 +60,18 @@ async function handleContact(request, env) {
     // --- 欄位檢查 ---
     const values = {};
     for (const key of Object.keys(FORM_FIELDS)) {
-        const value = String(form.get(key) || '').trim();
-        if (!value || value.length > MAX_LENGTH[key]) {
+        const raw = form.get(key);
+        // 只接受文字欄位 (拒絕夾帶檔案)
+        if (raw !== null && typeof raw !== 'string') {
+            return json({ ok: false, code: 'invalid', error: 'Invalid request.' }, 400);
+        }
+        // 換行統一成 \n 再算長度 (瀏覽器的 maxlength 也是這樣算)
+        const value = String(raw || '').replace(/\r\n?/g, '\n').trim();
+        if (!value) {
             return json({ ok: false, code: 'missing', error: 'Please fill in all fields.' }, 400);
+        }
+        if (value.length > MAX_LENGTH[key]) {
+            return json({ ok: false, code: 'too_long', error: 'Message is too long.' }, 400);
         }
         values[key] = value;
     }
@@ -73,20 +87,33 @@ async function handleContact(request, env) {
     }
 
     // --- Turnstile 伺服器端驗證 ---
+    const verifyFailed = () => json({ ok: false, code: 'verify_failed', error: 'Security verification failed. Please try again.' }, 403);
+    const token = form.get('cf-turnstile-response');
+    if (typeof token !== 'string' || !token || token.length > 2048) return verifyFailed();
 
-    const token = String(form.get('cf-turnstile-response') || '');
-    const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST',
-        body: new URLSearchParams({
-            secret: env.TURNSTILE_SECRET_KEY,
-            response: token,
-            remoteip: request.headers.get('CF-Connecting-IP') || ''
-        })
-    });
-    const outcome = await verifyRes.json().catch(() => ({ success: false }));
-    if (!outcome.success) {
-        console.error('Turnstile verification failed', outcome['error-codes']);
-        return json({ ok: false, code: 'verify_failed', error: 'Security verification failed. Please try again.' }, 403);
+    let outcome;
+    try {
+        const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            body: new URLSearchParams({
+                secret: env.TURNSTILE_SECRET_KEY,
+                response: token,
+                remoteip: request.headers.get('CF-Connecting-IP') || ''
+            }),
+            signal: AbortSignal.timeout(8000)
+        });
+        outcome = await verifyRes.json();
+    } catch (err) {
+        console.error('Turnstile verification request failed', err);
+        return json(SEND_FAILED, 502);
+    }
+    if (!outcome || !outcome.success) {
+        console.error('Turnstile verification failed', outcome && outcome['error-codes']);
+        return verifyFailed();
+    }
+    if (!ALLOWED_HOSTNAMES.includes(outcome.hostname)) {
+        console.error('Turnstile token issued for another hostname', outcome.hostname);
+        return verifyFailed();
     }
 
     // --- 轉送 Google Form ---
@@ -96,22 +123,33 @@ async function handleContact(request, env) {
     }
 
     try {
-        const googleRes = await fetch(formResponseUrl, { method: 'POST', body, redirect: 'manual' });
-        if (googleRes.status >= 400) {
-            console.error('Google Form responded with', googleRes.status);
-            return json({ ok: false, code: 'send_failed', error: 'Sorry, your message could not be sent. Please try again later.' }, 502);
+        const googleRes = await fetch(formResponseUrl, { method: 'POST', body, redirect: 'manual', signal: AbortSignal.timeout(10000) });
+        // 被導向 Google 登入頁 = 表單權限被改成需要登入，資料其實沒有存進去
+        const location = googleRes.headers.get('Location') || '';
+        if (googleRes.status >= 400 || /accounts\.google\.com|ServiceLogin/i.test(location)) {
+            console.error('Google Form did not accept the response', googleRes.status, location);
+            return json(SEND_FAILED, 502);
         }
     } catch (err) {
         console.error('Google Form request failed', err);
-        return json({ ok: false, code: 'send_failed', error: 'Sorry, your message could not be sent. Please try again later.' }, 502);
+        return json(SEND_FAILED, 502);
     }
 
     return json({ ok: true });
 }
 
+// API 回應不會套用 _headers，所以安全標頭在這裡加
 function json(data, status = 200) {
     return new Response(JSON.stringify(data), {
         status,
-        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+        headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'X-Frame-Options': 'DENY',
+            'Referrer-Policy': 'strict-origin-when-cross-origin',
+            'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+            'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'"
+        }
     });
 }

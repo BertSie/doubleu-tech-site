@@ -92,7 +92,7 @@ const newsData = [
         ko: { title: "향후 전략적 이니셔티브", desc: "반도체 및 IoT 밸류체인 전반에서 새로운 파트너십을 적극적으로 발굴하고 있습니다." },
         link: "#",
         imgText: "COMING SOON",
-        imgStyle: "background:#eee; color:#999;",
+        imgStyle: "background:#eee; color:#555;",
         isExternal: false,
         isDisabled: true
     }

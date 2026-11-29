@@ -199,7 +199,7 @@ h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--primary-dark); }
 /* --- 7. Insights/新聞：精品方塊字卡優化 (首頁與內頁同步) --- */
 .insights-grid-wrap {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); /* 手機螢幕比 320px 窄時不會突出 */
     gap: 30px;
 }
 
@@ -232,7 +232,7 @@ h1, h2, h3, h4 { font-family: var(--font-serif); color: var(--primary-dark); }
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff !important;
+    color: #fff; /* 不加 !important，讓 news-data.js 的 imgStyle 可以改字色 (例如淺底的 COMING SOON 卡片) */
     padding: 30px;
     text-align: center;
 }
@@ -392,7 +392,7 @@ textarea::placeholder { font-family: var(--font-sans) !important; }
 .modal-content p:not(.modal-role) { text-align: left; margin-bottom: 15px; font-size: 15px; color: #555; }
 .close {
     position: absolute; top: 10px; right: 15px; font-size: 40px; line-height: 1;
-    background: none; border: none; cursor: pointer; color: #aaa; padding: 5px 10px;
+    background: none; border: none; cursor: pointer; color: #666; padding: 5px 10px; /* #666 在白底對比 5.7:1，符合無障礙標準 */
 }
 .close:hover { color: var(--primary-dark); }
 
@@ -787,7 +787,7 @@ textarea::placeholder { font-family: var(--font-sans) !important; }
     .page-header h1 { font-size: 34px; }
     .main-title { font-size: 30px; }
     .insights-scroller { display: flex !important; overflow-x: auto !important; scroll-snap-type: x mandatory; padding-left: 20px; margin-left: -20px; margin-right: -20px; }
-    .insight-card { min-width: 85% !important; scroll-snap-align: center; }
+    .insights-scroller .insight-card { min-width: 85% !important; scroll-snap-align: center; }
     .contact-form-styled { grid-template-columns: 1fr; }
     .form-full { grid-column: auto; }
     .card-content { padding: 40px 25px; }
