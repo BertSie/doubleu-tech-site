@@ -220,7 +220,7 @@ function renderPerspectives(containerId, limit = null) {
     }
 
     container.innerHTML = '<div class="persp-grid">' + items.map(item => `
-        <a href="perspective.html?a=${encodeURIComponent(item.slug)}" class="persp-card">
+        <a href="${PERSP_PREFIX}/perspective?a=${encodeURIComponent(item.slug)}" class="persp-card">
             ${item.cover ? `<img class="persp-cover" src="${escapeHtml(safeUrl(item.cover))}" alt="" loading="lazy">` : ''}
             <div class="persp-meta">${escapeHtml(item.category)} <span>· ${formatPerspectiveDate(item.date)}</span></div>
             <h3>${escapeHtml(perspText(item, 'title'))}</h3>
@@ -252,8 +252,8 @@ function renderArticle() {
         : getPublishedPerspectives().find(p => p.slug === params.get('a'));
 
     const back = isNews
-        ? `<a href="insights.html#news" class="read-more-btn">&larr; ${PERSP_UI.allNews}</a>`
-        : `<a href="insights.html#perspectives" class="read-more-btn">&larr; ${PERSP_UI.allPersp}</a>`;
+        ? `<a href="${PERSP_PREFIX}/insights#news" class="read-more-btn">&larr; ${PERSP_UI.allNews}</a>`
+        : `<a href="${PERSP_PREFIX}/insights#perspectives" class="read-more-btn">&larr; ${PERSP_UI.allPersp}</a>`;
 
     if (!item) {
         document.title = `${PERSP_UI.notFound} | Double U`;

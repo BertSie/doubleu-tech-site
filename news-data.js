@@ -104,6 +104,9 @@ const newsData = [
 const NEWS_LANG = ['zh', 'ja', 'ko'].includes((document.documentElement.lang || 'en').slice(0, 2).toLowerCase())
     ? document.documentElement.lang.slice(0, 2).toLowerCase() : 'en';
 
+// 各語言網站的網址前綴 (站內連結用根目錄絕對路徑，避免 .html 轉址)
+const NEWS_PREFIX = { en: '', zh: '/zh-tw', ja: '/ja', ko: '/ko' }[NEWS_LANG];
+
 const NEWS_UI = {
     en: { read: 'Read Article', pipeline: 'IN THE PIPELINE', soon: 'COMING SOON' },
     zh: { read: '閱讀全文', pipeline: '籌備中', soon: '敬請期待' },
@@ -162,7 +165,7 @@ function renderNews(containerId, limit = null) {
         // 有站內全文 (slug + body) 就連到站內頁面，否則連到原始新聞稿
         const onSite = item.slug && item.body;
         // 外部連結只接受 http(s)，避免 javascript: 之類的網址
-        const href = onSite ? `perspective.html?n=${encodeURIComponent(item.slug)}`
+        const href = onSite ? `${NEWS_PREFIX}/perspective?n=${encodeURIComponent(item.slug)}`
             : (/^https?:\/\//i.test(item.link || '') ? item.link : '#');
         const isExternal = !onSite && item.isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
         const body = `
