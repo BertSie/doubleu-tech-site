@@ -24,6 +24,18 @@
 const newsData = [
 
     {
+        title: "BeammWave and Alpha Networks Enter Next Phase of Cooperation",
+        date: "NOV 2026",
+        desc: "MoU for a joint architecture study on digital beamforming in next-gen Fixed Wireless Access CPE for a major mobile operator.",
+        zh: { title: "BeammWave 與明泰科技進入下一階段合作", desc: "雙方簽署 MoU，為大型行動網路業者共同研究次世代固定無線接取 (FWA) CPE 的數位波束成形架構。" },
+        ja: { title: "BeammWaveとAlpha Networks、協業の次のフェーズへ", desc: "大手移動体通信事業者向けに、次世代固定無線アクセス（FWA）CPEへのデジタルビームフォーミング導入を検討するアーキテクチャ共同検討のMoUを締結。" },
+        ko: { title: "BeammWave와 Alpha Networks, 다음 단계 협력 돌입", desc: "대형 이동통신사업자용 차세대 고정 무선 접속(FWA) CPE에 디지털 빔포밍을 적용하기 위한 아키텍처 공동 연구 MoU 체결." },
+        link: "https://beammwave.com/press-release/beammwave-and-alpha-networks-enter-next-phase-of-cooperation-on-digital-beamforming-for-fixed-wireless-access/",
+        imgText: "BEAMMWAVE & ALPHANETWORKS",
+        imgStyle: "background: linear-gradient(135deg, #812b77, #2b1a4a);",
+        isExternal: true
+    },
+    {
         title: "GIGABYTE and Fabric8Labs Deepen Liquid Cooling Collaboration",
         date: "JULY 2026",
         desc: "ECAM cold plates debut in Giga Computing's AMD Instinct™ MI355X GPU servers.",
