@@ -823,9 +823,14 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
 .hv-icon { width: 46px; height: 46px; border-radius: 10px; background: var(--grey-bg); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .hv-icon svg { width: 24px; height: 24px; }
 .hv-icon img { width: 34px; height: 34px; }
-.hv-us { background: var(--accent); border-color: var(--accent); box-shadow: 0 12px 30px rgba(235,97,27,0.32); }
+/* 橘色主卡：左右深、中間淺的淡漸層 + 中性深藍陰影（不用橘色光暈，避免刺眼） */
+.hv-us { background: linear-gradient(90deg, #df5918 0%, #ef6a25 50%, #df5918 100%); border-color: #df5918; box-shadow: 0 10px 24px rgba(15,35,50,0.16), 0 2px 6px rgba(194,78,15,0.18); }
 .hv-us strong { color: var(--white); }
-.hv-us span:not(.hv-icon) { color: rgba(255,255,255,0.95); }
+.hv-us span:not(.hv-icon) { color: rgba(255,255,255,0.9); }
+/* 其他節點的圖示改淡橘底，讓橘色在畫面中有呼應，不會孤立 */
+.hv-node:not(.hv-us) .hv-icon { background: #fdf1ea; color: var(--accent-text); }
+/* 首屏底色改暖白，跟橘色同溫度（原本偏冷的藍灰會和橘色打架） */
+.home-hero { background: linear-gradient(135deg, #ffffff 0%, #faf6f2 100%); }
 .hv-us .hv-icon { background: var(--white); }
 .hv-link { width: 2px; height: 26px; margin-left: 40px; background: repeating-linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px 8px); }
 .hv-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid #eef1f4; font-size: 13px; color: var(--text-light); }
