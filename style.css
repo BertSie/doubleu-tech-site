@@ -826,7 +826,7 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
 /* 橘色主卡：左右深、中間淺的淡漸層 + 中性深藍陰影（不用橘色光暈，避免刺眼） */
 .hv-us { background: linear-gradient(90deg, #df5918 0%, #ef6a25 50%, #df5918 100%); border-color: #df5918; box-shadow: 0 10px 24px rgba(15,35,50,0.16), 0 2px 6px rgba(194,78,15,0.18); }
 .hv-us strong { color: var(--white); }
-.hv-us span:not(.hv-icon) { color: rgba(255,255,255,0.9); }
+.hv-us span:not(.hv-icon) { color: var(--white); font-weight: 600; }
 /* 其他節點的圖示改淡橘底，讓橘色在畫面中有呼應，不會孤立 */
 .hv-node:not(.hv-us) .hv-icon { background: #fdf1ea; color: var(--accent-text); }
 /* 首屏底色改暖白，跟橘色同溫度（原本偏冷的藍灰會和橘色打架） */
