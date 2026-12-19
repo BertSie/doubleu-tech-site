@@ -173,8 +173,9 @@ const newsData = [
 // ---------- 以下為顯示用程式，一般不需要修改 ----------
 
 // 頁面語言：en / zh / ja / ko (依 <html lang="...">)
-const NEWS_LANG = ['zh', 'ja', 'ko'].includes((document.documentElement.lang || 'en').slice(0, 2).toLowerCase())
-    ? document.documentElement.lang.slice(0, 2).toLowerCase() : 'en';
+// (這個檔案也會被伺服器 functions/perspective.js 載入，那裡沒有 document，所以預設英文)
+const NEWS_PAGE_LANG = typeof document !== 'undefined' ? (document.documentElement.lang || 'en').slice(0, 2).toLowerCase() : 'en';
+const NEWS_LANG = ['zh', 'ja', 'ko'].includes(NEWS_PAGE_LANG) ? NEWS_PAGE_LANG : 'en';
 
 // 各語言網站的網址前綴 (站內連結用根目錄絕對路徑，避免 .html 轉址)
 const NEWS_PREFIX = { en: '', zh: '/zh-tw', ja: '/ja', ko: '/ko' }[NEWS_LANG];
@@ -201,13 +202,13 @@ function newsText(item, field) {
 }
 
 // 'APRIL 2026' → 依語言顯示日期
-function newsDate(item) {
-    if (item.date === 'IN THE PIPELINE') return NEWS_UI[NEWS_LANG].pipeline;
+function newsDate(item, lang = NEWS_LANG) {
+    if (item.date === 'IN THE PIPELINE') return NEWS_UI[lang].pipeline;
     const m = String(item.date || '').match(/^([A-Za-z]+)\.?\s+(\d{4})$/);
-    if (NEWS_LANG === 'en' || !m) return item.date;
+    if (lang === 'en' || !m) return item.date;
     const month = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].indexOf(m[1].slice(0, 3).toUpperCase()) + 1;
     if (!month) return item.date;
-    return { zh: `${m[2]} 年 ${month} 月`, ja: `${m[2]}年${month}月`, ko: `${m[2]}년 ${month}월` }[NEWS_LANG];
+    return { zh: `${m[2]} 年 ${month} 月`, ja: `${m[2]}年${month}月`, ko: `${m[2]}년 ${month}월` }[lang];
 }
 
 // 卡片上方：有照片用照片，沒有就用文字色塊
@@ -266,4 +267,9 @@ function renderNews(containerId, limit = null) {
     });
 
     container.innerHTML = htmlContent;
+}
+
+// 讓伺服器 (Cloudflare Pages Functions) 可以載入這個檔案；在瀏覽器裡這段不會執行
+if (typeof module === 'object' && module && module.exports) {
+    module.exports = { newsData, newsDate };
 }
