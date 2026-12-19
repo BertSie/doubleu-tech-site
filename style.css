@@ -823,7 +823,7 @@ body, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
 .hv-icon { width: 46px; height: 46px; border-radius: 10px; background: var(--grey-bg); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .hv-icon svg { width: 24px; height: 24px; }
 .hv-icon img { width: 34px; height: 34px; }
-.hv-us { background: var(--accent); border-color: var(--accent); box-shadow: 0 12px 30px rgba(235,97,27,0.32); }
+.hv-us { background: var(--accent-text); border-color: var(--accent-text); box-shadow: 0 12px 30px rgba(194,78,15,0.3); }
 .hv-us strong { color: var(--white); }
 .hv-us span:not(.hv-icon) { color: rgba(255,255,255,0.95); }
 .hv-us .hv-icon { background: var(--white); }
