@@ -77,14 +77,14 @@ const PERSP_UI_ALL = {
     },
     ja: {
         emptyTitle: '最初の記事を近日公開予定',
-        emptyText: '台湾のテック・サプライチェーン参入に役立つ実践的な視点を、毎月お届けします。',
+        emptyText: '台湾のテック・サプライチェーン参入に役立つ実践的な視点をお届けします。',
         read: '記事を読む', allNews: 'ニュース一覧', allPersp: 'コラム一覧',
         news: 'ニュース', persp: 'コラム', notFound: '記事が見つかりません', moved: 'この記事は移動した可能性があります。',
         press: 'プレスリリース', by: '著者：', minRead: (n) => `約${n}分で読めます`, source: 'プレスリリース原文：'
     },
     ko: {
         emptyTitle: '첫 번째 아티클이 곧 공개됩니다',
-        emptyText: '대만 테크 공급망 진출을 위한 실전 인사이트를 매월 전해 드립니다.',
+        emptyText: '대만 테크 공급망 진출을 위한 실전 인사이트를 전해 드립니다.',
         read: '아티클 보기', allNews: '전체 뉴스', allPersp: '전체 아티클',
         news: '뉴스', persp: '아티클', notFound: '아티클을 찾을 수 없습니다', moved: '이 아티클은 이동되었을 수 있습니다.',
         press: '보도자료', by: '작성자', minRead: (n) => `읽는 시간 약 ${n}분`, source: '보도자료 원문:'
