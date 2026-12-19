@@ -24,6 +24,18 @@
 const newsData = [
 
     {
+        title: "TSMC Selects Brazos County, Texas for $22.6B Chip Campus",
+        date: "DEC 2026",
+        desc: "About $261.5M in state grants back TSMC's new semiconductor campus and 2,099 jobs in Brazos County.",
+        zh: { title: "台積電選定德州 Brazos County 興建 226 億美元晶片園區", desc: "德州政府提供約 2.615 億美元補助，支持台積電新半導體園區與 2,099 個工作機會。" },
+        ja: { title: "TSMC、テキサス州ブラゾス郡に226億ドルの半導体キャンパスを建設", desc: "テキサス州が約2億6,150万ドルの助成で、新キャンパスと2,099人の雇用創出を支援します。" },
+        ko: { title: "TSMC, 텍사스 브라조스 카운티에 226억 달러 규모 반도체 캠퍼스 건설", desc: "텍사스주가 약 2억 6,150만 달러의 보조금으로 신규 캠퍼스와 2,099개 일자리 창출을 지원합니다." },
+        link: "https://communityimpact.com/bryan-college-station/development/abbott-announces-tsmc-s-brazos-county-investment/",
+        imgText: "TSMC · Brazos County, TX",
+        imgStyle: "background: linear-gradient(135deg, #e60012, #8a0010);",
+        isExternal: true
+    },
+    {
         title: "BeammWave and Alpha Networks Enter Next Phase of Cooperation",
         date: "NOV 2026",
         desc: "MoU for a joint architecture study on digital beamforming in next-gen Fixed Wireless Access CPE for a major mobile operator.",
@@ -33,6 +45,18 @@ const newsData = [
         link: "https://beammwave.com/press-release/beammwave-and-alpha-networks-enter-next-phase-of-cooperation-on-digital-beamforming-for-fixed-wireless-access/",
         imgText: "BEAMMWAVE & ALPHANETWORKS",
         imgStyle: "background: linear-gradient(135deg, #812b77, #2b1a4a);",
+        isExternal: true
+    },
+    {
+        title: "LITEON Awarded $3.5M Texas Enterprise Fund Grant for McKinney Campus",
+        date: "JULY 2026",
+        desc: "State grant supports LITEON's North American headquarters and manufacturing campus in McKinney, Texas.",
+        zh: { title: "光寶獲德州企業基金 350 萬美元補助，於 McKinney 設立園區", desc: "州政府補助將支持光寶在德州 McKinney 設立北美總部與製造園區。" },
+        ja: { title: "LITEON、マッキニーのキャンパスでテキサス企業基金から350万ドルの助成を獲得", desc: "テキサス州マッキニーに設ける北米本社と製造拠点を州の助成が支援します。" },
+        ko: { title: "LITEON, 맥키니 캠퍼스로 텍사스 기업 기금 350만 달러 지원 확보", desc: "텍사스주 맥키니에 들어설 북미 본사 및 제조 캠퍼스를 주정부 보조금이 지원합니다." },
+        link: "https://gov.texas.gov/news/post/governor-abbott-announces-liteon-expansion-in-mckinney",
+        imgText: "LITEON · McKinney, TX",
+        imgStyle: "background: linear-gradient(135deg, #0068b7, #003b7a);",
         isExternal: true
     },
     {
@@ -57,6 +81,42 @@ const newsData = [
         link: "https://investors.ao-inc.com/news-releases/news-release-details/aoi-awarded-209m-texas-semiconductor-innovation-fund-grant",
         imgText: "AOI Awarded $20.9M From TSIF",
         imgStyle: "background: linear-gradient(135deg, #003366, #0066cc);",
+        isExternal: true
+    },
+    {
+        title: "Williamson County Approves Incentives for Pegatron Factory in Georgetown",
+        date: "JAN 2026",
+        desc: "A 10-year, 30% tax abatement supports Pegatron's first U.S. factory in Georgetown, Texas.",
+        zh: { title: "Williamson County 核准和碩 Georgetown 工廠獎勵方案", desc: "10 年、30% 的稅務減免，支持和碩在德州 Georgetown 設立首座美國工廠。" },
+        ja: { title: "ウィリアムソン郡、ジョージタウンのPegatron工場への優遇措置を承認", desc: "10年間・30%の税減免で、テキサス州ジョージタウンに建設するPegatron初の米国工場を支援します。" },
+        ko: { title: "윌리엄슨 카운티, 조지타운 Pegatron 공장 인센티브 승인", desc: "10년간 30% 세금 감면으로 텍사스주 조지타운에 들어설 Pegatron의 첫 미국 공장을 지원합니다." },
+        link: "https://www.wilcotx.gov/CivicAlerts.aspx?AID=729",
+        imgText: "PEGATRON · Georgetown, TX",
+        imgStyle: "background: linear-gradient(135deg, #2b3a55, #101828);",
+        isExternal: true
+    },
+    {
+        title: "Compal Signs Economic Development Agreement with Taylor, Texas",
+        date: "DEC 2025",
+        desc: "Compal commits at least $200M and 750 jobs to a new advanced manufacturing facility in Taylor, Texas.",
+        zh: { title: "仁寶與德州 Taylor 市簽署經濟發展協議", desc: "仁寶承諾投資至少 2 億美元、創造 750 個工作機會，在德州 Taylor 設立先進製造廠。" },
+        ja: { title: "Compal、テキサス州テイラー市と経済開発協定を締結", desc: "テイラーの新たな先進製造拠点に2億ドル以上を投資し、750人以上の雇用を創出します。" },
+        ko: { title: "Compal, 텍사스주 테일러시와 경제개발 협약 체결", desc: "테일러의 신규 첨단 제조 시설에 최소 2억 달러를 투자하고 750개 이상의 일자리를 창출합니다." },
+        link: "https://texasedc.org/news/member-news/2025-12-18/1766093488",
+        imgText: "COMPAL · Taylor, TX",
+        imgStyle: "background: linear-gradient(135deg, #7ab929, #3f7f1d);",
+        isExternal: true
+    },
+    {
+        title: "Fort Worth Approves Tax Abatements for Wistron AI Manufacturing Plants",
+        date: "JUNE 2025",
+        desc: "Fort Worth approves 10-year tax abatements for Wistron's two-site AI manufacturing project at AllianceTexas.",
+        zh: { title: "Fort Worth 市核准緯創 AI 製造廠稅務減免", desc: "Fort Worth 市核准 10 年期稅務減免，支持緯創在 AllianceTexas 的兩座 AI 製造廠。" },
+        ja: { title: "フォートワース市、WistronのAI製造工場への税減免を承認", desc: "AllianceTexasに建設するWistronの2拠点のAI製造プロジェクトに、10年間の税減免を承認しました。" },
+        ko: { title: "포트워스시, Wistron AI 제조 공장 세금 감면 승인", desc: "AllianceTexas에 들어설 Wistron의 두 곳 AI 제조 프로젝트에 10년간 세금 감면을 승인했습니다." },
+        link: "https://communityimpact.com/dallas-fort-worth/keller-roanoke-northeast-fort-worth/development/2025/06/25/fort-worth-city-council-approves-tax-abatement-for-possible-electronic-manufacturing-plants",
+        imgText: "WISTRON · Fort Worth, TX",
+        imgStyle: "background: linear-gradient(135deg, #00573f, #002a1f);",
         isExternal: true
     },
     {
