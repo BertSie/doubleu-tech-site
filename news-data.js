@@ -30,7 +30,7 @@ const newsData = [
         zh: { title: "台積電選定德州 Brazos County 興建 226 億美元晶片園區", desc: "德州政府提供約 2.615 億美元補助，支持台積電新半導體園區與 2,099 個工作機會。" },
         ja: { title: "TSMC、テキサス州ブラゾス郡に226億ドルの半導体キャンパスを建設", desc: "テキサス州が約2億6,150万ドルの助成で、新キャンパスと2,099人の雇用創出を支援します。" },
         ko: { title: "TSMC, 텍사스 브라조스 카운티에 226억 달러 규모 반도체 캠퍼스 건설", desc: "텍사스주가 약 2억 6,150만 달러의 보조금으로 신규 캠퍼스와 2,099개 일자리 창출을 지원합니다." },
-        link: "https://communityimpact.com/bryan-college-station/development/abbott-announces-tsmc-s-brazos-county-investment/",
+        link: "https://gov.texas.gov/news/post/governor-abbott-announces-tsmc-expansion-in-brazos-county",
         imgText: "TSMC · Brazos County, TX",
         imgStyle: "background: linear-gradient(135deg, #e60012, #8a0010);",
         isExternal: true
