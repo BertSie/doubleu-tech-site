@@ -45,6 +45,158 @@
 
 const perspectivesData = [
     // 新文章貼在這裡
+    {
+        slug: 'trust-before-business-taiwan',
+        title: 'Trust Before Business',
+        date: '2026-12-30',
+        category: 'Partnerships',
+        author: 'Bert Sie',
+        summary: "A better chip and a cleaner datasheet won't close a deal in Taiwan on their own. Why trust comes before the order in Taiwan's ODM and AI server supply chain, and how overseas chip startups can earn it.",
+        published: true,
+        body: `
+You have a better chip, a clean datasheet, and a benchmark that beats the incumbent. You fly to Taiwan, run five meetings in two days, and head home expecting a follow-up. Weeks later, all you have are polite replies and no next step.
+
+Most founders read that as "no interest." In Taiwan, it usually means something else: "We don’t know you yet."
+
+## Two Markets, Two Playbooks
+
+In the US, business starts with the deal. A strong pitch gets a fast yes or no, and the contract defines the relationship. Trust is assumed until it is broken.
+
+In Taiwan’s ODM, JDM, and server ecosystem, the relationship comes first and the deal follows. Trust is earned before it is given. Adding a new component commits an engineering team for months—and bets that you will still be around when a production line stops. Taiwan’s supply chain is just as data-driven as Silicon Valley, but the data only gets read once they trust the source.
+
+## Why the Stakes Are Higher in the AI Era
+
+Taiwan builds roughly 90% of the world’s AI servers. An AI rack carries an enormous bill of materials, and every new component is a risk the ODM carries for its own customer.
+
+Your part gets designed in only when an engineer inside that ODM is willing to vouch for you. That engineer is your real first customer—and trust is what they are buying.
+
+## Proof in Practice: From Concept to Mass Production in 3 Years
+
+You don’t need a global brand’s purchasing power to win here. You need the right door and the right partner.
+
+One deep-tech startup came to Double U at the concept stage—before it even had a finished product. Instead of guessing at specs in isolation, we introduced them directly to a tier-1 Taiwanese customer. Through that relationship, they:
+
+- Learned the customer’s exact market specs and built a demo around them.
+- Leveraged the customer’s resources for their first round of testing.
+- Moved smoothly from first-generation design to trial and mass production—winning the order in about three years.
+
+On their own, they likely would have spent 5 to 10 years guessing at specs, with a real risk of failing before ever reaching the line.
+
+## In Taiwan, the Contract Confirms the Relationship—It Doesn’t Create It
+
+To succeed in Taiwan, you have to come through a warm door, treat the first meeting as an introduction rather than a close, keep small promises relentlessly, and prove you have local commitment.
+
+That is where Double U comes in.
+
+We are the bridge for overseas chip and deep-tech startups entering Taiwan. We don’t just make introductions—we open the right doors at Taiwan’s leading ODMs, JDMs, and brands, and stay in the trenches with you from your first handshake through demos, trial production, and mass production.
+
+If you are ready to expand into the Taiwan market, choosing the right local partner is the single most important decision you will make.
+
+**Planning your next trip to Taiwan?**
+
+Let’s talk about who you should meet first—and how to turn your next visit into real engineering traction.
+
+[Schedule an Intro Call with Double U →](/#contact)
+`,
+        ja: {
+            title: '取引の前に、まず信頼を',
+            summary: '優れたチップとわかりやすいデータシートだけでは、台湾での商談はまとまりません。台湾のODM・AIサーバーのサプライチェーンで、なぜ受注より先に信頼が求められるのか。半導体スタートアップがその信頼を得るための道筋を解説します。',
+            body: `
+競合を上回るチップ、わかりやすいデータシート、既存製品をしのぐベンチマーク。万全の準備で台湾へ飛び、2日間で5件の商談をこなし、次の連絡を期待して帰国する。ところが数週間たっても、届くのは丁寧な返信だけで、話は一向に進みません。
+
+多くの創業者は、これを「関心がない」と受け止めます。しかし台湾では、たいてい別の意味です。「まだ、御社のことをよく知らない」ということなのです。
+
+## 2つの市場、2つの流儀
+
+米国では、ビジネスは取引から始まります。提案に説得力があれば可否はすぐに決まり、契約が両社の関係を定めます。信頼は、損なわれるまではあるものとして扱われます。
+
+一方、台湾のODM・JDM・サーバー業界では、まず関係があり、取引はその後についてきます。信頼は最初から与えられるものではなく、自ら勝ち取るものです。新しい部品を採用すれば、エンジニアリングチームは何カ月もその対応にかかりきりになります。しかもそれは、生産ラインが止まったときにもそのサプライヤーが存続していることへの賭けでもあります。台湾のサプライチェーンは、シリコンバレーに劣らずデータを重視します。ただし、そのデータに目を通してもらえるのは、提供元が信頼されてからです。
+
+## AI時代に、信頼の重みが増す理由
+
+世界のAIサーバーの約90%は、台湾企業が製造しています。AIラックの部品点数は膨大で、新しい部品が1つ増えるたびに、ODMは自社の顧客に対するリスクを背負うことになります。
+
+部品が採用されるのは、ODMの社内に「このサプライヤーなら任せられる」と推してくれるエンジニアがいるときだけです。そのエンジニアこそが、実質的な最初の顧客です。そして、その人が何より重視するのが信頼なのです。
+
+## 実例：構想段階から量産まで3年
+
+台湾で成功するために、世界的ブランドのような購買力は必要ありません。必要なのは、適切な窓口と適切なパートナーです。
+
+あるディープテック系スタートアップがDouble Uに相談に訪れたのは、まだ製品が完成していない構想段階のことでした。手探りで仕様を決めるのではなく、Double Uは同社を台湾のティア1顧客に直接引き合わせました。その関係を通じて、同社は次のことを実現しました。
+
+- 顧客が求める市場仕様を正確に把握し、それに沿ったデモを開発
+- 顧客のリソースを活用して、最初の試験を実施
+- 第1世代の設計から試作、量産へと円滑に移行し、約3年で受注を獲得
+
+自社だけで進めていれば、仕様を探るだけで5年から10年を費やし、生産ラインにたどり着く前に頓挫していた可能性も十分にありました。
+
+## 台湾では、契約は関係を「確認する」もの。関係を「つくる」ものではない
+
+台湾で成功するには、信頼できる紹介者を通じて入り、初回の商談を成約の場ではなく顔合わせと捉え、小さな約束を徹底して守り、現地に根を下ろす覚悟を示すことが欠かせません。
+
+そこでお役に立てるのが、Double Uです。
+
+Double Uは、台湾進出を目指す日本および世界の半導体・ディープテック系スタートアップの架け橋です。紹介だけで終わることはありません。台湾の大手ODM・JDM・ブランド企業の適切な窓口へとつなぎ、最初の顔合わせからデモ、試作、量産まで、現場で伴走します。
+
+台湾市場への展開を本格的にお考えなら、適切な現地パートナー選びこそが、最も重要な決断になります。
+
+**次の台湾出張をご計画中ですか？**
+
+まず誰に会うべきか、そして次の訪問をどう具体的な技術協業につなげるか。ぜひ一度ご相談ください。
+
+[Double Uとの初回相談を申し込む →](/ja/#contact)
+`
+        },
+        ko: {
+            title: '거래보다 신뢰가 먼저다',
+            summary: '더 좋은 칩과 깔끔한 데이터시트만으로는 대만에서 거래가 성사되지 않습니다. 대만 ODM·AI 서버 공급망에서 왜 수주보다 신뢰가 먼저인지, 반도체 스타트업이 그 신뢰를 어떻게 얻을 수 있는지 살펴봅니다.',
+            body: `
+더 뛰어난 칩, 깔끔한 데이터시트, 기존 제품을 앞서는 벤치마크까지 갖췄습니다. 대만으로 날아가 이틀 동안 다섯 번의 미팅을 소화하고, 후속 연락을 기대하며 돌아옵니다. 하지만 몇 주가 지나도 정중한 답장만 올 뿐, 다음 단계로 이어지지 않습니다.
+
+대부분의 창업자는 이를 '관심이 없다'는 뜻으로 받아들입니다. 그러나 대만에서는 대개 다른 의미입니다. '아직 귀사를 잘 모릅니다'라는 뜻입니다.
+
+## 두 시장, 두 가지 방식
+
+미국에서는 비즈니스가 거래에서 시작됩니다. 제안이 설득력 있으면 거래 여부가 빠르게 결정되고, 계약이 양사의 관계를 규정합니다. 신뢰는 깨지기 전까지 당연히 있는 것으로 여겨집니다.
+
+반면 대만의 ODM·JDM·서버 업계에서는 관계가 먼저이고 거래는 그 뒤를 따릅니다. 신뢰는 처음부터 주어지는 것이 아니라 스스로 얻어내야 하는 것입니다. 새 부품을 채택하면 엔지니어링 팀이 몇 달씩 매달려야 합니다. 생산 라인이 멈췄을 때에도 그 공급업체가 곁에 있을 것이라는 데 거는 결정이기도 합니다. 대만 공급망은 실리콘밸리 못지않게 데이터를 중시합니다. 다만 그 데이터는 출처를 신뢰한 뒤에야 비로소 검토됩니다.
+
+## AI 시대에 신뢰가 더 중요해진 이유
+
+전 세계 AI 서버의 약 90%를 대만 기업이 만듭니다. AI 랙에는 방대한 부품이 들어가며, 새 부품이 하나 추가될 때마다 ODM은 자사 고객에 대한 리스크를 떠안습니다.
+
+부품이 채택되려면 ODM 내부에 기꺼이 보증을 서 줄 엔지니어가 있어야 합니다. 그 엔지니어가 사실상 첫 번째 고객입니다. 그리고 그 엔지니어를 움직이는 것은 결국 신뢰입니다.
+
+## 실제 사례: 콘셉트에서 양산까지 3년
+
+대만에서 성공하는 데 글로벌 브랜드 수준의 구매력이 필요한 것은 아닙니다. 필요한 것은 적합한 연결 창구와 적합한 파트너입니다.
+
+한 딥테크 스타트업은 완성된 제품도 없던 콘셉트 단계에서 Double U를 찾아왔습니다. 혼자서 사양을 짐작하게 두는 대신, Double U는 이 회사를 대만의 티어 1 고객사에 직접 소개했습니다. 그 관계를 바탕으로 이 회사는 다음과 같은 성과를 거뒀습니다.
+
+- 고객사가 요구하는 시장 사양을 정확히 파악하고 그에 맞춰 데모 제작
+- 고객사의 자원을 활용해 첫 번째 테스트 진행
+- 1세대 설계에서 시험 생산과 양산까지 순조롭게 이어 가며 약 3년 만에 수주 성공
+
+혼자 진행했다면 사양을 짐작하는 데만 5년에서 10년을 보냈을 가능성이 크고, 생산 라인에 오르기도 전에 실패할 위험도 컸을 것입니다.
+
+## 대만에서 계약은 관계를 확인할 뿐, 만들어 주지 않는다
+
+대만에서 성공하려면 신뢰할 수 있는 소개를 통해 들어가고, 첫 미팅을 계약의 자리가 아닌 인사의 자리로 여기며, 작은 약속을 철저히 지키고, 현지 시장에 대한 의지를 증명해야 합니다.
+
+바로 그 지점에서 Double U가 함께합니다.
+
+Double U는 대만에 진출하려는 한국 및 글로벌 반도체·딥테크 스타트업의 가교입니다. 단순한 소개에 그치지 않습니다. 대만 주요 ODM·JDM·브랜드 기업의 적합한 담당자와 연결하고, 첫 만남부터 데모, 시험 생산, 양산까지 현장에서 함께 뜁니다.
+
+대만 시장 진출을 준비하고 있다면, 적합한 현지 파트너를 고르는 일이 가장 중요한 결정이 될 것입니다.
+
+**다음 대만 출장을 계획하고 계십니까?**
+
+누구를 먼저 만나야 할지, 다음 방문을 어떻게 실질적인 기술 협력으로 이어 갈지 함께 이야기해 보시기 바랍니다.
+
+[Double U와 첫 상담 예약하기 →](/ko/#contact)
+`
+        }
+    }
 ];
 
 // ---------- 以下為顯示用程式，一般不需要修改 ----------
