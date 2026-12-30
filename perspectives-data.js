@@ -51,7 +51,7 @@ const perspectivesData = [
         date: '2026-12-30',
         category: 'Partnerships',
         author: 'Bert Sie',
-        summary: "A better chip and a cleaner datasheet won't close a deal in Taiwan on their own. Why trust comes before the order in Taiwan's ODM and AI server supply chain, and how overseas chip startups can earn it.",
+        summary: "A better chip and a cleaner datasheet won't close a deal in Taiwan on their own. Why trust comes before the order in Taiwan's semiconductor and AI server supply chain, and how overseas chip startups can earn it.",
         published: true,
         body: `
 You have a better chip, a clean datasheet, and a benchmark that beats the incumbent. You fly to Taiwan, run five meetings in two days, and head home expecting a follow-up. Weeks later, all you have are polite replies and no next step.
@@ -100,7 +100,7 @@ Let’s talk about who you should meet first—and how to turn your next visit i
 `,
         ja: {
             title: '取引の前に、まず信頼を',
-            summary: '優れたチップとわかりやすいデータシートだけでは、台湾での商談はまとまりません。台湾のODM・AIサーバーのサプライチェーンで、なぜ受注より先に信頼が求められるのか。半導体スタートアップがその信頼を得るための道筋を解説します。',
+            summary: '優れたチップとわかりやすいデータシートだけでは、台湾での商談はまとまりません。台湾の半導体・AIサーバーのサプライチェーンで、なぜ受注より先に信頼が求められるのか。半導体スタートアップがその信頼を得るための道筋を解説します。',
             body: `
 競合を上回るチップ、わかりやすいデータシート、既存製品をしのぐベンチマーク。万全の準備で台湾へ飛び、2日間で5件の商談をこなし、次の連絡を期待して帰国する。ところが数週間たっても、届くのは丁寧な返信だけで、話は一向に進みません。
 
@@ -149,7 +149,7 @@ Double Uは、台湾進出を目指す日本および世界の半導体・ディ
         },
         ko: {
             title: '거래보다 신뢰가 먼저다',
-            summary: '더 좋은 칩과 깔끔한 데이터시트만으로는 대만에서 거래가 성사되지 않습니다. 대만 ODM·AI 서버 공급망에서 왜 수주보다 신뢰가 먼저인지, 반도체 스타트업이 그 신뢰를 어떻게 얻을 수 있는지 살펴봅니다.',
+            summary: '더 좋은 칩과 깔끔한 데이터시트만으로는 대만에서 거래가 성사되지 않습니다. 대만 반도체·AI 서버 공급망에서 왜 수주보다 신뢰가 먼저인지, 반도체 스타트업이 그 신뢰를 어떻게 얻을 수 있는지 살펴봅니다.',
             body: `
 더 뛰어난 칩, 깔끔한 데이터시트, 기존 제품을 앞서는 벤치마크까지 갖췄습니다. 대만으로 날아가 이틀 동안 다섯 번의 미팅을 소화하고, 후속 연락을 기대하며 돌아옵니다. 하지만 몇 주가 지나도 정중한 답장만 올 뿐, 다음 단계로 이어지지 않습니다.
 
