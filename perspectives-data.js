@@ -66,7 +66,7 @@ In Taiwan’s ODM, JDM, and server ecosystem, the relationship comes first and t
 
 ## Why the Stakes Are Higher in the AI Era
 
-Taiwan builds roughly 90% of the world’s AI servers. An AI rack carries an enormous bill of materials, and every new component is a risk the ODM carries for its own customer.
+Taiwan builds roughly 90% of the world’s AI servers, according to a 2024 statement from Taiwan’s Ministry of Economic Affairs. An AI rack carries an enormous bill of materials, and every new component is a risk the ODM carries for its own customer.
 
 Your part gets designed in only when an engineer inside that ODM is willing to vouch for you. That engineer is your real first customer—and trust is what they are buying.
 
@@ -114,7 +114,7 @@ Let’s talk about who you should meet first—and how to turn your next visit i
 
 ## AI時代に、信頼の重みが増す理由
 
-世界のAIサーバーの約90%は、台湾企業が製造しています。AIラックの部品点数は膨大で、新しい部品が1つ増えるたびに、ODMは自社の顧客に対するリスクを背負うことになります。
+台湾経済部（日本の経済産業省に相当）の2024年の発表によると、世界のAIサーバーの約90%は台湾企業が製造しています。AIラックの部品点数は膨大で、新しい部品が1つ増えるたびに、ODMは自社の顧客に対するリスクを背負うことになります。
 
 部品が採用されるのは、ODMの社内に「このサプライヤーなら任せられる」と推してくれるエンジニアがいるときだけです。そのエンジニアこそが、実質的な最初の顧客です。そして、その人が何より重視するのが信頼なのです。
 
@@ -163,7 +163,7 @@ Double Uは、台湾進出を目指す日本および世界の半導体・ディ
 
 ## AI 시대에 신뢰가 더 중요해진 이유
 
-전 세계 AI 서버의 약 90%를 대만 기업이 만듭니다. AI 랙에는 방대한 부품이 들어가며, 새 부품이 하나 추가될 때마다 ODM은 자사 고객에 대한 리스크를 떠안습니다.
+대만 경제부의 2024년 발표에 따르면 전 세계 AI 서버의 약 90%를 대만 기업이 만듭니다. AI 랙에는 방대한 부품이 들어가며, 새 부품이 하나 추가될 때마다 ODM은 자사 고객에 대한 리스크를 떠안습니다.
 
 부품이 채택되려면 ODM 내부에 기꺼이 보증을 서 줄 엔지니어가 있어야 합니다. 그 엔지니어가 사실상 첫 번째 고객입니다. 그리고 그 엔지니어를 움직이는 것은 결국 신뢰입니다.
 
